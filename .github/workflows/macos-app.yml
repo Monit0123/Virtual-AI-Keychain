@@ -2,7 +2,7 @@ name: Build macOS simulator
 on:
   workflow_dispatch:
   push:
-    branches: [arena/b9aa48c9-virtual-ai-keychain]
+    branches: [work/keychain-b9aa48c9]
     paths:
       - 'macos/**'
       - 'preview/**'
