@@ -36,7 +36,7 @@ For ESP32-S3, the future hardware path is: microphone driver/PCM capture → com
 
 Microphone capture permission and permission/availability of a speech recognition service are distinct. An embedded preview's Permissions Policy may also block microphone or on-device recognition even with site permission enabled. The error code alone does not identify which of these happened.
 
-1. Refresh to **Face studio · 24**. Use **open this preview directly in a new tab** and allow the microphone for that preview URL (not only the parent Arena site).
+1. Open **Face studio · 24** in a separate tab. Allow microphone access for the preview URL itself. Permission granted to the page that embeds the preview does not carry over automatically.
 2. Click **Check microphone access**. This explicitly calls `getUserMedia({audio:true})` and immediately releases all tracks. It checks capture access only: no recording is saved, and success does not establish audible input or speech recognition support.
 3. If capture is blocked, check the browser's site settings and macOS **System Settings → Privacy & Security → Microphone** for your browser. Check Speech Recognition permissions too if your OS/browser exposes them. Insecure origins and exposed iframe microphone policy restrictions are reported separately.
 4. If capture succeeds but recognition fails, the problem is on the recognition side: browser/service restrictions, embedded policies, or local recognition support. Try a supported up-to-date browser directly, check whether its English on-device model is available, or explicitly opt into its browser speech service if acceptable. That service is not guaranteed to work in every browser/environment.
